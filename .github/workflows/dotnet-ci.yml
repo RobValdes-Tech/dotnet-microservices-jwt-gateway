@@ -1,0 +1,32 @@
+name: .NET Core Continuous Integration
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 1. Descargar Código del Repositorio
+      uses: actions/checkout@v4
+
+    - name: 2. Instalar Entorno Aislado de .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: 3. Restaurar Paquetes NuGet de Internet
+      run: dotnet restore
+
+    - name: 4. Compilar en Modo Producción
+      run: dotnet build --no-restore -c Release
+
+    - name: 5. Ejecutar Pruebas Automatizadas
+      run: dotnet test --no-build --verbosity normal
+
+    - name: 6. Construir Imagen Docker Local
+      run: docker build -t RobValdes01/dotnet-gateway:latest -f Dockerfile.dotnet .

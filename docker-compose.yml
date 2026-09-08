@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  gateway-dotnet:
+    container_name: api-gateway-dotnet
+    build:
+      context: ./dotnet-project # Ruta de la carpeta de tu Gateway en .NET
+      dockerfile: Dockerfile.dotnet
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    networks:
+      - microservices-network
+
+  gateway-java:
+    container_name: api-gateway-java
+    build:
+      context: ./java-project # Ruta de la carpeta de tu Gateway en Java
+      dockerfile: Dockerfile.java
+    ports:
+      - "5002:5001" # Mapeado al puerto externo 5002 para evitar colisión de red local
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    driver: bridge
