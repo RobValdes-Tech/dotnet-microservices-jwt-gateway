@@ -76,7 +76,8 @@ app.MapGet("/api/internal/orders", () =>
 
 // --- LÍNEAS DE EJECUCIÓN AL FINAL DE LA LÓGICA ---
 app.MapReverseProxy();
-app.Run("http://localhost:5001");
+var port = Environment.GetEnvironmentVariable("PORT") ?? "5001";
+app.Run($"http://+:{port}");
 
 // --- DECLARACIÓN DE TIPOS AL FINAL ABSOLUTO DEL ARCHIVO ---
 public record LoginRequest(string Username, string Password);
